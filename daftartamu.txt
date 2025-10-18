@@ -1,0 +1,10 @@
+<hr>
+    <h2>Daftar Tamu</h2>
+    <?php
+    include 'config.php';
+    $result = mysqli_query($conn, "SELECT * FROM bukutamu ORDER BY tanggal DESC");
+    while ($row = mysqli_fetch_assoc($result)) {
+        echo "<p><b>".$row['nama']."</b> (".$row['email'].")<br>";
+        echo $row['pesan']."<br><i>".$row['tanggal']."</i></p></hr>";
+    }
+    ?>
